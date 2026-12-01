@@ -2,7 +2,7 @@
  * Lee archivos CSV y llena con sus datos una {@link BaseDeDatos}.
  * Solo es para leer los archivos CSV
  */
-public class CargaCSV {
+public class CargarCSV {
 
     /**
      * Carga el un archivo CSV hpa5ra mostralo.
