@@ -13,7 +13,7 @@ public class Main {
 
         // 2. Registrar clientes (formato nuevo de 4 parametros: id, nombre, password, rol)
         System.out.println("[1] Registrando clientes y cuentas iniciales...");
-        context.getClientes().guardar(1, new Cliente(1, "Andrea Villalba", "1234", "cliente"));
+        context.getClientes().guardar(1, new Cliente(1, "Napoleon bonaparte", "1234", "cliente"));
         context.getClientes().guardar(2, new Cliente(2, "Carlos Mendoza", "5678", "cliente"));
         context.getClientes().guardar(3, new Cliente(3, "Laura Gomez", "9012", "cliente"));
         context.getClientes().guardar(4, new Cliente(4, "Admin Banco", "admin", "gerente"));
