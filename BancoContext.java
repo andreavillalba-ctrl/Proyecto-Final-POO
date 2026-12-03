@@ -26,7 +26,7 @@ public class BancoContext {
 
         daos = new ArrayList<DAOBase>();
         daos.add(new ClienteDAO("clientes.csv", clientes));
-        daos.add(new CuentaDAO("cuentas_banco.csv", cuentas));
+        daos.add(new CuentaDAO("cuentas.csv", cuentas));
         daos.add(new PrestamoDAO("prestamos.csv", prestamos));
         daos.add(new TransaccionDAO("transacciones.csv", transacciones));
     }
