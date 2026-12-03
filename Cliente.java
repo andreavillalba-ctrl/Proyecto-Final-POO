@@ -9,8 +9,6 @@ public class Cliente {
     /** Nombre completo del usuario. */
     private String nombre;
 
-    /** Nombre del banco */
-    private String usuario;
 
     /** Contrasena para iniciar sesion. */
     private String password;
@@ -23,14 +21,12 @@ public class Cliente {
      *
      * @param id       identificador unico
      * @param nombre   nombre completo
-     * @param usuario  nombre de usuario para el login
      * @param password contrasena para el login
      * @param rol      "cliente" o "gerente"
      */
-    public Cliente(int id, String nombre, String usuario, String password, String rol) {
+    public Cliente(int id, String nombre, String password, String rol) {
         this.id = id;
         this.nombre = nombre;
-        this.usuario = usuario;
         this.password = password;
         this.rol = rol;
     }
@@ -43,9 +39,6 @@ public class Cliente {
         return nombre;
     }
 
-    public String getUsuario() {
-        return usuario;
-    }
 
     public String getPassword() {
         return password;
