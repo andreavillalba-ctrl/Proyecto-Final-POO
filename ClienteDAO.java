@@ -1,5 +1,5 @@
 /**
- * DAO de clientes. Formato de cada linea: id;nombre;usuario;password;rol
+ * DAO de clientes. Formato de cada linea: id;nombre;password;rol
  */
 public class ClienteDAO extends DAOBase {
 
@@ -22,12 +22,12 @@ public class ClienteDAO extends DAOBase {
             String[] p = linea.split(";");
 
             // Linea incompleta: se ignora
-            if (p.length < 5) {
+            if (p.length < 4) {
                 continue;
             }
             try {
                 int id = Integer.parseInt(p[0].trim());
-                clientes.guardar(id, new Cliente(id, p[1], p[2], p[3], p[4]));
+                clientes.guardar(id, new Cliente(id, p[1], p[2], p[3]));
             } catch (NumberFormatException e) {
                 System.out.println("Linea de cliente invalida: " + linea);
             }
@@ -45,9 +45,9 @@ public class ClienteDAO extends DAOBase {
             if (c == null) {
                 continue;
             }
-            lineas.add(c.getId() + ";" + c.getNombre() + ";" + c.getUsuario()
+            lineas.add(c.getId() + ";" + c.getNombre()
                     + ";" + c.getPassword() + ";" + c.getRol());
         }
-        escribirLineas("id;nombre;usuario;password;rol", lineas);
+        escribirLineas("id;nombre;password;rol", lineas);
     }
 }
