@@ -1,3 +1,4 @@
+package modelo;
 /**
  *Primera version de la cuenta donde se guardar dinero
  */
