@@ -1,0 +1,376 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ */
+package banco;
+
+import datos.BancoContext;
+import modelo.Cliente;
+import modelo.Cuenta;
+import modelo.Prestamo;
+import modelo.SolicitudCuenta;
+import servicio.OperacionInvalidaException;
+import servicio.ServicioSolicitudCuenta;
+
+/**
+ *
+ * @author gabri
+ */
+public class Gerente extends javax.swing.JFrame {
+    
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(Gerente.class.getName());
+
+    /**
+     * Creates new form InicioSesion
+     */
+    public Gerente() {
+        initComponents();
+        // Solo el gerente ve datos; se leen los CSV por si llegaron solicitudes nuevas
+        if (Metodos.gerenteActivo()) {
+            BancoContext.getInstancia().cargarTodo();
+            actualizarListas();
+        }
+    }
+
+    /** Llena la lista de usuarios (con su ID) y las solicitudes de cuenta pendientes. */
+    private void actualizarListas() {
+        BancoContext contexto = BancoContext.getInstancia();
+        StringBuilder usuarios = new StringBuilder();
+        for (int i = 0; i <= contexto.getClientes().getMaximoIdUsado(); i++) {
+            Cliente c = contexto.getClientes().obtener(i);
+            if (c == null) {
+                continue;
+            }
+            Cuenta cuenta = contexto.getCuentas().obtener(c.getId());
+            usuarios.append("ID ").append(c.getId())
+                    .append("  |  ").append(c.getNombre())
+                    .append("  |  ").append(c.getRol())
+                    .append("  |  ").append(cuenta == null ? "Sin cuenta" : "Saldo $" + Metodos.dinero(cuenta.getSaldo()))
+                    .append('\n');
+        }
+        txt_ListaUsuarios.setText(usuarios.toString());
+        txt_ListaUsuarios.setCaretPosition(0);
+
+        java.util.List<SolicitudCuenta> pendientes = contexto.getSolicitudes();
+        if (pendientes.isEmpty()) {
+            txt_Solicitud.setText("No hay solicitudes pendientes.");
+        } else {
+            StringBuilder texto = new StringBuilder();
+            texto.append("Solicitud actual: ").append(pendientes.get(0).getNombre())
+                 .append("\nSolicitudes pendientes: ").append(pendientes.size()).append("\n\n");
+            for (int i = 0; i < pendientes.size(); i++) {
+                texto.append(i + 1).append(". ").append(pendientes.get(i).getNombre()).append('\n');
+            }
+            txt_Solicitud.setText(texto.toString());
+        }
+        txt_Solicitud.setCaretPosition(0);
+    }
+
+    /** Datos del usuario y de todos sus prestamos, un bloque por prestamo. */
+    private String textoPrestamos(Cliente cliente) {
+        BancoContext contexto = BancoContext.getInstancia();
+        Cuenta cuenta = contexto.getCuentas().obtener(cliente.getId());
+        StringBuilder texto = new StringBuilder();
+        texto.append("Usuario: ").append(cliente.getNombre()).append(" (ID ").append(cliente.getId()).append(")\n");
+        if (cuenta != null) {
+            texto.append("Saldo en cuenta: $").append(Metodos.dinero(cuenta.getSaldo())).append('\n');
+        }
+        int cantidad = 0;
+        double deudaTotal = 0;
+        for (Prestamo p : contexto.getPrestamos()) {
+            if (p.getIdCliente() != cliente.getId()) {
+                continue;
+            }
+            cantidad++;
+            deudaTotal += p.getSaldoPendiente();
+            int mesesRestantes = p.isActivo() ? Math.max(0, p.getPlazoMeses() - p.getCuotasPagadas()) : 0;
+            texto.append("\nPréstamo ").append(p.getId()).append(p.isActivo() ? " (activo)" : " (saldado)").append('\n')
+                 .append("  Solicitado: $").append(Metodos.dinero(p.getMontoOriginal()))
+                 .append("   Cuota mensual: $").append(Metodos.dinero(p.getCuotaMensual())).append('\n')
+                 .append("  Deuda pendiente: $").append(Metodos.dinero(p.getSaldoPendiente())).append('\n')
+                 .append("  Cuotas pagadas: ").append(p.getCuotasPagadas()).append(" de ").append(p.getPlazoMeses())
+                 .append("   Meses restantes: ").append(mesesRestantes).append('\n');
+        }
+        if (cantidad == 0) {
+            texto.append("\nSin préstamos");
+        } else {
+            texto.append("\nDeuda total pendiente: $").append(Metodos.dinero(deudaTotal));
+        }
+        return texto.toString();
+    }
+
+    private ServicioSolicitudCuenta nuevoServicio() {
+        BancoContext contexto = BancoContext.getInstancia();
+        return new ServicioSolicitudCuenta(contexto.getClientes(), contexto.getCuentas(), contexto.getSolicitudes());
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        txt_Pregunta2 = new javax.swing.JTextField();
+        btgroup_deposito = new javax.swing.ButtonGroup();
+        bt_aceptar = new javax.swing.JButton();
+        bt_rechazar = new javax.swing.JButton();
+        bt_Sesion = new javax.swing.JButton();
+        img_bt_Sesion = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        txt_ListaUsuarios = new javax.swing.JTextArea();
+        jLabel3 = new javax.swing.JLabel();
+        txt_ID = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        bt_actualizar = new javax.swing.JButton();
+        jLabel6 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txt_MostrarPrestamos = new javax.swing.JTextArea();
+        jLabel7 = new javax.swing.JLabel();
+        txt_Prestamos1 = new javax.swing.JTextField();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        txt_Solicitud = new javax.swing.JTextArea();
+        background = new javax.swing.JLabel();
+
+        txt_Pregunta2.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        txt_Pregunta2.setText("¿NO TIENES CUENTA?");
+        txt_Pregunta2.addActionListener(this::txt_Pregunta2ActionPerformed);
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setResizable(false);
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        bt_aceptar.setBackground(new java.awt.Color(0, 204, 0));
+        bt_aceptar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        bt_aceptar.setText("ACEPTAR");
+        bt_aceptar.addActionListener(this::bt_aceptarActionPerformed);
+        getContentPane().add(bt_aceptar, new org.netbeans.lib.awtextra.AbsoluteConstraints(1470, 450, 110, 30));
+
+        bt_rechazar.setBackground(new java.awt.Color(255, 51, 51));
+        bt_rechazar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        bt_rechazar.setText("RECHAZAR");
+        bt_rechazar.addActionListener(this::bt_rechazarActionPerformed);
+        getContentPane().add(bt_rechazar, new org.netbeans.lib.awtextra.AbsoluteConstraints(1470, 490, 110, 30));
+
+        bt_Sesion.setFont(new java.awt.Font("Segoe UI", 1, 20)); // NOI18N
+        bt_Sesion.setText("CAMBIAR SESIÓN ACTIVA");
+        bt_Sesion.setBorderPainted(false);
+        bt_Sesion.setContentAreaFilled(false);
+        bt_Sesion.addActionListener(this::bt_SesionActionPerformed);
+        getContentPane().add(bt_Sesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(1320, 980, 570, 60));
+
+        img_bt_Sesion.setBackground(new java.awt.Color(255, 204, 51));
+        img_bt_Sesion.setOpaque(true);
+        getContentPane().add(img_bt_Sesion, new org.netbeans.lib.awtextra.AbsoluteConstraints(1320, 980, 570, 60));
+
+        jLabel1.setBackground(new java.awt.Color(102, 0, 0));
+        jLabel1.setOpaque(true);
+        getContentPane().add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(1670, 0, 250, 1080));
+
+        jLabel2.setBackground(new java.awt.Color(102, 0, 0));
+        jLabel2.setOpaque(true);
+        getContentPane().add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 250, 1080));
+
+        txt_ListaUsuarios.setEditable(false);
+        txt_ListaUsuarios.setColumns(20);
+        txt_ListaUsuarios.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txt_ListaUsuarios.setRows(5);
+        jScrollPane1.setViewportView(txt_ListaUsuarios);
+
+        getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 80, 1060, 280));
+
+        jLabel3.setBackground(new java.awt.Color(255, 204, 0));
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel3.setText("ACEPTAR SOLICITUD DE CUENTA");
+        jLabel3.setOpaque(true);
+        getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 390, 500, 50));
+
+        txt_ID.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        getContentPane().add(txt_ID, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 440, 500, 110));
+
+        jLabel4.setBackground(new java.awt.Color(255, 204, 0));
+        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel4.setText("                                                           LISTA DE USUARIOS");
+        jLabel4.setOpaque(true);
+        getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 30, 1060, 50));
+
+        jLabel5.setBackground(new java.awt.Color(255, 204, 0));
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel5.setText("INGRESE ID DE USUARIO PARA VER PERFIL");
+        jLabel5.setOpaque(true);
+        getContentPane().add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(400, 390, 500, 50));
+
+        bt_actualizar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        bt_actualizar.setText("ACTUALIZAR");
+        bt_actualizar.addActionListener(this::bt_actualizarActionPerformed);
+        getContentPane().add(bt_actualizar, new org.netbeans.lib.awtextra.AbsoluteConstraints(360, 570, 190, 80));
+
+        jLabel6.setBackground(new java.awt.Color(255, 204, 0));
+        jLabel6.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel6.setText("PRESTAMOS DEL USUARIO");
+        jLabel6.setOpaque(true);
+        getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 690, 500, 50));
+
+        txt_MostrarPrestamos.setEditable(false);
+        txt_MostrarPrestamos.setColumns(20);
+        txt_MostrarPrestamos.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txt_MostrarPrestamos.setRows(5);
+        jScrollPane3.setViewportView(txt_MostrarPrestamos);
+
+        getContentPane().add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 740, 500, 170));
+
+        jLabel7.setBackground(new java.awt.Color(255, 204, 0));
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel7.setText("PRESTAMOS DEL USUARIO");
+        jLabel7.setOpaque(true);
+        getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 690, 500, 50));
+        getContentPane().add(txt_Prestamos1, new org.netbeans.lib.awtextra.AbsoluteConstraints(390, 740, 500, 170));
+
+        txt_Solicitud.setEditable(false);
+        txt_Solicitud.setColumns(20);
+        txt_Solicitud.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        txt_Solicitud.setRows(5);
+        jScrollPane2.setViewportView(txt_Solicitud);
+
+        getContentPane().add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(960, 440, 500, 180));
+
+        background.setBackground(new java.awt.Color(204, 0, 0));
+        background.setOpaque(true);
+        getContentPane().add(background, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1920, 1100));
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void txt_Pregunta2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txt_Pregunta2ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txt_Pregunta2ActionPerformed
+
+    private void bt_SesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_SesionActionPerformed
+        // TODO add your handling code here:
+        Metodos.cambiarVentana(this, InicioSesion.class);
+    }//GEN-LAST:event_bt_SesionActionPerformed
+
+    private void bt_actualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_actualizarActionPerformed
+        // Refresca las listas y, si hay un ID escrito, muestra los prestamos de ese usuario
+        if (!Metodos.gerenteActivo()) {
+            return;
+        }
+        BancoContext contexto = BancoContext.getInstancia();
+        contexto.cargarTodo();
+        actualizarListas();
+        String texto = txt_ID.getText().trim();
+        if (texto.isEmpty()) {
+            txt_MostrarPrestamos.setText("");
+            return;
+        }
+        int id = Metodos.leerIdUsuario(texto);
+        if (id < 0) {
+            return;
+        }
+        if (id > contexto.getClientes().getMaximoIdUsado() || contexto.getClientes().obtener(id) == null) {
+            txt_MostrarPrestamos.setText("");
+            Metodos.mensaje("No existe un usuario con ese ID.");
+            return;
+        }
+        txt_MostrarPrestamos.setText(textoPrestamos(contexto.getClientes().obtener(id)));
+        txt_MostrarPrestamos.setCaretPosition(0);
+    }//GEN-LAST:event_bt_actualizarActionPerformed
+
+    private void bt_aceptarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_aceptarActionPerformed
+        // Acepta la solicitud actual (la primera de la lista): se crea el cliente con su cuenta en cero
+        if (!Metodos.gerenteActivo()) {
+            return;
+        }
+        ServicioSolicitudCuenta servicio = nuevoServicio();
+        SolicitudCuenta solicitud = servicio.primeraPendiente();
+        if (solicitud == null) {
+            Metodos.mensaje("No hay solicitudes de cuenta pendientes.");
+            return;
+        }
+        try {
+            Cliente nuevo = servicio.aceptar(solicitud);
+            BancoContext.getInstancia().guardarTodo();
+            actualizarListas();
+            Metodos.mensaje("Cuenta aceptada. " + nuevo.getNombre() + " ya puede iniciar sesión. Su ID de cliente es " + nuevo.getId());
+        } catch (OperacionInvalidaException e) {
+            Metodos.mensaje(e.getMessage());
+        }
+    }//GEN-LAST:event_bt_aceptarActionPerformed
+
+    private void bt_rechazarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bt_rechazarActionPerformed
+        // Rechaza la solicitud actual (la primera de la lista): simplemente se elimina
+        if (!Metodos.gerenteActivo()) {
+            return;
+        }
+        ServicioSolicitudCuenta servicio = nuevoServicio();
+        SolicitudCuenta solicitud = servicio.primeraPendiente();
+        if (solicitud == null) {
+            Metodos.mensaje("No hay solicitudes de cuenta pendientes.");
+            return;
+        }
+        try {
+            servicio.rechazar(solicitud);
+            BancoContext.getInstancia().guardarTodo();
+            actualizarListas();
+            Metodos.mensaje("Solicitud de " + solicitud.getNombre() + " rechazada.");
+        } catch (OperacionInvalidaException e) {
+            Metodos.mensaje(e.getMessage());
+        }
+    }//GEN-LAST:event_bt_rechazarActionPerformed
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
+
+        /* Create and display the form */
+        java.awt.EventQueue.invokeLater(() -> new Gerente().setVisible(true));
+    }
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel background;
+    private javax.swing.JButton bt_Sesion;
+    private javax.swing.JButton bt_aceptar;
+    private javax.swing.JButton bt_actualizar;
+    private javax.swing.JButton bt_rechazar;
+    private javax.swing.ButtonGroup btgroup_deposito;
+    private javax.swing.JLabel img_bt_Sesion;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTextField txt_ID;
+    private javax.swing.JTextArea txt_ListaUsuarios;
+    private javax.swing.JTextArea txt_MostrarPrestamos;
+    private javax.swing.JTextField txt_Pregunta2;
+    private javax.swing.JTextField txt_Prestamos1;
+    private javax.swing.JTextArea txt_Solicitud;
+    // End of variables declaration//GEN-END:variables
+}
