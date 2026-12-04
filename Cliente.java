@@ -1,3 +1,4 @@
+package modelo;
 /**
  * Crea una clase para guardar los datos del cliente
  */
